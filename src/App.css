@@ -1,0 +1,716 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ffd89b, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pokemon-icon {
+  font-size: 48px;
+  animation: bounce 2s ease infinite;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.9);
+  font-size: 18px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Search Container */
+.search-container {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.search-box-wrapper {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto 15px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 45px 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.search-input:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.clear-search {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.3s;
+}
+
+.clear-search:hover {
+  color: #ff6b6b;
+}
+
+.result-count {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(0,0,0,0.3);
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+/* Pokemon Grid - 3 Kolom */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Responsive untuk layar yang lebih kecil */
+@media (max-width: 1024px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pokemon Card */
+.pokemon-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.card-inner {
+  padding: 20px;
+  text-align: center;
+}
+
+.card-image {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .card-image img {
+  transform: scale(1.1);
+}
+
+.pokemon-id {
+  color: #999;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.pokemon-name {
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.type-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.type-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Type Colors */
+.fire { background: linear-gradient(135deg, #ff9d55, #ff6b35); }
+.water { background: linear-gradient(135deg, #5090d6, #3a7bd5); }
+.grass { background: linear-gradient(135deg, #63bb5b, #4caf50); }
+.electric { background: linear-gradient(135deg, #f4d23c, #ffc107); }
+.psychic { background: linear-gradient(135deg, #f85888, #ff6b6b); }
+.ice { background: linear-gradient(135deg, #98d8d8, #66cccc); }
+.dragon { background: linear-gradient(135deg, #7038f8, #5a2db0); }
+.fairy { background: linear-gradient(135deg, #ee99ee, #d96cd9); }
+.fighting { background: linear-gradient(135deg, #c03028, #a52a1a); }
+.flying { background: linear-gradient(135deg, #a890f0, #7c6bd6); }
+.poison { background: linear-gradient(135deg, #a040a0, #7d3c7d); }
+.ground { background: linear-gradient(135deg, #e0c068, #b68b40); }
+.rock { background: linear-gradient(135deg, #b8a038, #8b5a2b); }
+.bug { background: linear-gradient(135deg, #a8b820, #8a9a2e); }
+.ghost { background: linear-gradient(135deg, #705898, #4b3a6b); }
+.steel { background: linear-gradient(135deg, #b8b8d0, #8a8aa0); }
+.normal { background: linear-gradient(135deg, #a8a878, #8a8a5a); }
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 30px;
+  max-width: 900px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s ease;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #ff6b6b;
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: sticky;
+  top: 20px;
+  right: 20px;
+  float: right;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
+  margin: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  background: #ff4444;
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  gap: 30px;
+  padding: 30px 30px 20px 30px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 30px 30px 0 0;
+  align-items: center;
+  margin-top: -10px;
+}
+
+.modal-pokemon-image {
+  flex-shrink: 0;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.modal-pokemon-image img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  animation: bounce 2s ease infinite;
+}
+
+.modal-header-info {
+  flex: 1;
+}
+
+.pokemon-id-large {
+  font-size: 16px;
+  color: #ff6b6b;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.pokemon-name-large {
+  font-size: 42px;
+  font-weight: bold;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pokemon-types-large {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Modal Body */
+.modal-body {
+  padding: 30px;
+}
+
+/* Stats Section */
+.stats-section {
+  margin-bottom: 30px;
+}
+
+.stats-section h3,
+.abilities-section h3,
+.evolution-section h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid #ff6b6b;
+  padding-bottom: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.stat-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 12px;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.stat-icon {
+  font-size: 20px;
+  width: 30px;
+}
+
+.stat-name {
+  font-weight: bold;
+  color: #555;
+  font-size: 12px;
+  flex: 1;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.stat-bar-container {
+  background: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 8px;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+  height: 100%;
+  width: 100%;
+  animation: fillBar 1s ease;
+}
+
+@keyframes fillBar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Info Grid Container */
+.info-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.info-label {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Abilities Section */
+.abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.ability-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.ability-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.ability-name {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #333;
+}
+
+.ability-badge {
+  background: #ff6b6b;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Evolution Section */
+.evolution-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: linear-gradient(135deg, #fffbe6 0%, #fff3c9 100%);
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid #ffd93d;
+}
+
+.evolution-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.evolution-name {
+  text-transform: capitalize;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 10px 20px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  color: #ff6b6b;
+}
+
+.evolution-arrow {
+  font-size: 24px;
+  color: #ffd93d;
+  font-weight: bold;
+}
+
+/* Loading States */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.pokeball-loader {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #ff6b6b;
+  border-top: 4px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.pokeball-loader-small {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #ff6b6b;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.modal-loading {
+  text-align: center;
+  padding: 60px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 30px;
+  grid-column: 1 / -1;
+}
+
+.no-results-content {
+  animation: fadeIn 0.5s ease;
+}
+
+.sad-pokemon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.no-results h3 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.no-results p {
+  color: #666;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive untuk modal di layar kecil */
+@media (max-width: 768px) {
+  .modal-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .modal-pokemon-image img {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .pokemon-name-large {
+    font-size: 28px;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .info-grid-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .abilities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .evolution-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .evolution-arrow {
+    transform: rotate(90deg);
+  }
+}
